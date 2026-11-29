@@ -620,7 +620,7 @@ function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.remove("hi
 
 /* ---------- Tabs ---------- */
 function showTab(name){
-  ["shop","schools","swap","feed","faq"].forEach(function(t){
+  ["shop","schools","partners","swap","feed","faq"].forEach(function(t){
     $("view-"+t).classList.toggle("hidden", t!==name);
     document.querySelectorAll(".tab").forEach(function(b){ if(b.getAttribute("data-tab")===t) b.setAttribute("aria-pressed", t===name ? "true":"false"); });
   });
