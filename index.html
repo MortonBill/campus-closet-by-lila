@@ -405,6 +405,12 @@ h2.page-title{font-family:"Archivo Black",sans-serif;font-size:1.9rem;margin:1.5
       <p class="sub">No peer listings yet. Real listings only, from real campus sellers — be the first to list a piece with your try-on video.</p>
     </div>
     <div class="grid" id="listingGrid"></div>
+
+    <div class="section-head" style="margin-top:2.5rem">
+      <h2 class="font-display" style="font-size:1.3rem">PARTNER PICKS — MORE PRE-LOVED FINDS</h2>
+    </div>
+    <p class="sub" style="font-size:.95rem">While the Floor fills up with campus sellers, here are pre-loved finds from our partners. <strong style="color:var(--text)">These are sold by eBay sellers, on eBay</strong> — they are not Swap Floor listings, and checkout happens on eBay. Prices are set by each seller. Campus Closet earns a commission on purchases through these links, at no extra cost to you.</p>
+    <div class="grid" id="pickGrid"></div>
   </section>
 
   <!-- ============ FIT FEED ============ -->
@@ -897,6 +903,28 @@ function renderListings(){
   $("listingGrid").querySelectorAll("[data-ladd]").forEach(function(b){ b.addEventListener("click", function(){ addListing(Number(b.getAttribute("data-ladd"))); }); });
 }
 
+/* ---------- Partner Picks (affiliate, sold by the partner) ---------- */
+var PARTNER_PICKS = [
+  { title: "Vintage College Apparel", img: "crew-maroon", q: "vintage+college+apparel", blurb: "Real vintage college pieces from eBay sellers — new finds land daily." },
+  { title: "Pre-Loved Baggy Jeans", img: "jeans-black", q: "womens+baggy+jeans", blurb: "The baggy fit everyone wants, pre-loved and priced by eBay sellers." },
+  { title: "Vintage Band Tees", img: "tee-black", q: "vintage+band+tee", blurb: "Single-stitch and vintage band tees, hunted down on eBay." },
+  { title: "Vintage Varsity Jackets", img: "bomber-black", q: "vintage+varsity+jacket", blurb: "The real-deal varsity jackets the new ones are copying." }
+];
+function ebayLink(q){
+  return "https://www.ebay.com/sch/i.html?_nkw=" + q + "&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339265605&customid=&toolid=10001&mkevt=1";
+}
+function renderPicks(){
+  var g = $("pickGrid"); if(!g) return;
+  g.innerHTML = PARTNER_PICKS.map(function(p){
+    return '<article class="product card hard-sm">'
+      + '<img src="' + SETIMG[p.img] + '" alt="' + p.title + '" style="width:100%;height:auto;display:block" />'
+      + '<div class="pbody"><p class="pcat">PARTNER PICK · EBAY</p><h3>' + p.title + '</h3>'
+      + '<p class="sub" style="margin:.2rem 0 0">' + p.blurb + '</p>'
+      + '<p class="sub" style="margin:.2rem 0 0">Sold by eBay sellers · prices set by the seller</p></div>'
+      + '<div class="pactions"><a class="btn btn-black" href="' + ebayLink(p.q) + '" target="_blank" rel="sponsored noopener">Shop on eBay →</a></div></article>';
+  }).join("");
+}
+
 /* ---------- Shop by School ---------- */
 var SCHOOLS = [
   { name:"University of Iowa", state:"Iowa", abbr:"IA", div:"Division I", c1:"#000000", c1n:"Black", c2:"#FFCD00", c2n:"Gold" },
@@ -1363,6 +1391,7 @@ renderSamples();
 renderLilaSets();
 renderPosts();
 renderListings();
+renderPicks();
 syncBag();
 </script>
 </body>
